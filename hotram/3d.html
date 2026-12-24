@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>호짬 3D 지도 · 박가네 여행</title>
+<meta name="description" content="호짬 일정 3D 지도">
+<meta property="og:title" content="호짬 3D 지도 · 박가네 여행">
+<meta property="og:description" content="호짬 일정 3D 지도">
+<meta property="og:url" content="https://qkrwown88.github.io/park-family-trip/hotram/3d.html">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Ho_Tram_beach_between_Charm_Resort_and_Novaworld_-65864.jpeg/960px-Ho_Tram_beach_between_Charm_Resort_and_Novaworld_-65864.jpeg">
+<style>
+:root{--ink:#10242b;--sub:#5b6d73;--line:#d7e1e2;--teal:#0b7680;--bg:#f3f7f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:28px;line-height:1.3;margin:4px 0 8px}
+h2{font-size:18px;margin:28px 0 8px}
+a{color:var(--teal)}
+.kicker{color:var(--teal);font-weight:700;font-size:14px}
+figure{margin:12px 0}
+figure img{width:100%;border-radius:14px;display:block;max-height:320px;object-fit:cover}
+figcaption{font-size:12px;color:var(--sub);margin-top:4px}
+figcaption a{color:var(--sub)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.card small{display:block;color:var(--teal);font-weight:700}
+.card b{font-size:16px}
+.big{display:block;text-align:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:first-child td{border-top:0}
+td:first-child{white-space:nowrap;font-weight:700;width:1%}
+.sum td{background:#e6f2f1;font-weight:700}
+ul{margin:6px 0;padding-left:20px}
+.foot{color:var(--sub);font-size:13px;margin-top:24px}
+
+main{max-width:960px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+#stage{position:relative;height:62vh;min-height:340px;border-radius:14px;overflow:hidden;background:#0f6f91}
+#stage canvas{display:block;touch-action:none;cursor:grab}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);background:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ld{position:absolute;width:1.5px;background:rgba(255,255,255,.75)}
+.lb i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+#list .card{margin-top:8px;cursor:pointer}
+#list i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+<a href="./">← 호짬 요약으로</a>
+<h1>호짬 3D 지도</h1>
+<p>손가락이나 마우스로 돌려 보세요. 날짜를 누르면 그날 다니는 길이 나와요. 지도 모양과 위치는 간단히 그린 것이라 실제와 조금 달라요.</p>
+<div class="tabs" id="tabs"></div>
+<div id="stage"><div id="labels"></div></div>
+<div id="list"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>window.MAPDATA={"center": [107.12, 10.58], "scale": 88, "outline": [[106.62, 10.95], [107.66, 10.95], [107.66, 10.585], [107.57, 10.548], [107.48, 10.496], [107.43, 10.464], [107.34, 10.425], [107.28, 10.402], [107.24, 10.385], [107.16, 10.38], [107.1, 10.345], [107.07, 10.322], [107.065, 10.375], [107.02, 10.43], [106.98, 10.5], [106.88, 10.44], [106.78, 10.5], [106.7, 10.6], [106.62, 10.66]], "places": {"air": ["호찌민 공항", 106.659, 10.818, "공항", "떤선녓 국제공항"], "stay": ["멜리아 호짬 (숙소)", 107.415, 10.462, "숙소", "바다 앞 풀빌라"], "spring": ["빈쩌우 온천", 107.545, 10.6, "볼거리", "숲속 온천 공원"], "hococ": ["호꼭 해변", 107.485, 10.502, "볼거리", "바위가 있는 조용한 해변"], "phuochai": ["프억하이", 107.285, 10.408, "먹거리", "어촌 해산물"], "vungtau": ["붕따우", 107.085, 10.34, "볼거리", "예수상과 바닷가, 반콧"]}, "routes": [["air", "stay"], ["stay"], ["stay", "spring", "hococ", "stay"], ["stay", "phuochai", "vungtau", "stay"], ["stay", "air"]], "days": [["2/16 화", "호찌민 도착 → 차로 이동 → 16:00 입실 → 풀빌라 수영"], ["2/17 수", "풀빌라와 해변에서 하루 쉬기"], ["2/18 목", "빈쩌우 온천 → 호꼭 해변"], ["2/19 금", "붕따우 반나절 나들이, 저녁 해산물"], ["2/20 토", "09시쯤 출발 → 14:05 비행 → 21:15 인천"]]};</script>
+<script>
+(function(){
+var D = window.MAPDATA, P = D.places;
+var COLOR = {'숙소':'#e79a1f','공항':'#6b7a85','볼거리':'#0b9a8f','먹거리':'#d9513c'};
+var $ = function(id){return document.getElementById(id);};
+var day = -1, focus = null;
+function ids(){ if(day<0) return Object.keys(P); var seen={},out=[]; D.routes[day].forEach(function(k){if(!seen[k]){seen[k]=1;out.push(k);}}); return out; }
+function renderList(){
+  var h = '<h2>' + (day<0 ? '가는 곳 모두' : D.days[day][0]) + '</h2>';
+  if(day>=0) h += '<p>' + D.days[day][1] + '</p>';
+  ids().forEach(function(k){ var p=P[k]; h += '<div class="card" data-k="'+k+'"><b><i style="background:'+COLOR[p[3]]+'"></i>'+p[0]+'</b><br>'+p[4]+'</div>'; });
+  $('list').innerHTML = h;
+}
+var onSelect = function(){};
+['전체'].concat(D.days.map(function(d){return d[0];})).forEach(function(name,i){
+  var b=document.createElement('button'); b.textContent=name; if(i===0) b.className='on';
+  b.onclick=function(){ day=i-1; focus=null; [].forEach.call($('tabs').children,function(x){x.className='';}); b.className='on'; renderList(); onSelect(); };
+  $('tabs').appendChild(b);
+});
+renderList();
+
+var stage=$('stage'), renderer;
+try{ renderer = new THREE.WebGLRenderer({antialias:true}); }
+catch(e){ stage.innerHTML='<p style="color:#fff;padding:20px">이 기기에서는 3D 지도를 그릴 수 없어요. 아래 목록을 보세요.</p>'; return; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setClearColor('#0f6f91');
+stage.insertBefore(renderer.domElement, stage.firstChild);
+var scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(40,1,0.5,2000);
+scene.add(new THREE.HemisphereLight('#ffffff','#2b5560',0.95));
+var sun=new THREE.DirectionalLight('#ffffff',0.45); sun.position.set(-40,80,30); scene.add(sun);
+var k=Math.cos(D.center[1]*Math.PI/180);
+function xy(lon,lat){ return [(lon-D.center[0])*k*D.scale, (lat-D.center[1])*D.scale]; }
+var H=2.2;
+var shape=new THREE.Shape(D.outline.map(function(c){var q=xy(c[0],c[1]); return new THREE.Vector2(q[0],q[1]);}));
+var land=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:H,bevelEnabled:false}),
+  [new THREE.MeshLambertMaterial({color:'#7fbd6a'}), new THREE.MeshLambertMaterial({color:'#e3cf9a'})]);
+land.rotation.x=-Math.PI/2; scene.add(land);
+var rim=D.outline.concat([D.outline[0]]).map(function(c){var q=xy(c[0],c[1]); return new THREE.Vector3(q[0],H+0.05,-q[1]);});
+scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(rim), new THREE.LineBasicMaterial({color:'#f6e7b8'})));
+
+var tops={}, pins={}, labels={}, leads={};
+Object.keys(P).forEach(function(key){ var e=document.createElement('em'); e.className='ld'; $('labels').appendChild(e); leads[key]=e; });
+Object.keys(P).forEach(function(key){
+  var p=P[key], q=xy(p[1],p[2]), g=new THREE.Group(), mat=new THREE.MeshLambertMaterial({color:COLOR[p[3]]});
+  var stick=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,4,8),mat); stick.position.y=2;
+  var ball=new THREE.Mesh(new THREE.SphereGeometry(key==='stay'?1.7:1.2,16,12),mat); ball.position.y=4.4;
+  g.add(stick); g.add(ball); g.position.set(q[0],H,-q[1]); scene.add(g);
+  pins[key]=g; tops[key]=new THREE.Vector3(q[0],H+6,-q[1]);
+  var el=document.createElement('div'); el.className='lb'; el.innerHTML='<i style="background:'+COLOR[p[3]]+'"></i>'+p[0];
+  $('labels').appendChild(el); labels[key]=el;
+});
+
+var routes=new THREE.Group(); scene.add(routes);
+function drawRoute(){
+  while(routes.children.length){ var c=routes.children.pop(); c.geometry.dispose(); }
+  if(day<0) return;
+  var r=D.routes[day];
+  for(var i=1;i<r.length;i++){
+    var a=tops[r[i-1]].clone(), b=tops[r[i]].clone(); a.y=b.y=H+1;
+    var m=a.clone().add(b).multiplyScalar(0.5); m.y+=a.distanceTo(b)*0.3+3;
+    var curve=new THREE.QuadraticBezierCurve3(a,m,b);
+    routes.add(new THREE.Mesh(new THREE.TubeGeometry(curve,48,0.35,8,false), new THREE.MeshBasicMaterial({color:'#ffd34d'})));
+  }
+}
+
+var box=new THREE.Box3().setFromObject(land), center=box.getCenter(new THREE.Vector3()), size=box.getSize(new THREE.Vector3());
+var target=center.clone(), goal=center.clone(), theta=0, phi=0.75, radius=100, base=100, goalR=100;
+function fit(){
+  var w=stage.clientWidth, h=stage.clientHeight; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix();
+  var t=Math.tan(camera.fov*Math.PI/360);
+  base=Math.max(size.z/2/t, size.x/2/(t*camera.aspect))*1.08; radius=goalR=base;
+}
+window.addEventListener('resize',fit); fit();
+function frameIds(list){
+  if(!list){ goal.copy(center); goalR=base; return; }
+  var b=new THREE.Box3(); list.forEach(function(key){ b.expandByPoint(tops[key]); });
+  b.getCenter(goal); var s=b.getSize(new THREE.Vector3());
+  goalR=Math.min(base, Math.max(32, Math.max(s.x/camera.aspect, s.z, s.x*0.8)*1.9));
+}
+onSelect=function(){ drawRoute(); frameIds(day<0?null:ids()); };
+$('list').addEventListener('click',function(e){
+  var c=e.target.closest('.card'); if(!c) return; focus=c.getAttribute('data-k'); goal.copy(tops[focus]); goalR=Math.min(base,40);
+  stage.scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+var pts={}, last=0, el=renderer.domElement;
+el.addEventListener('pointerdown',function(e){ pts[e.pointerId]=[e.clientX,e.clientY]; el.setPointerCapture(e.pointerId); last=0; });
+function up(e){ delete pts[e.pointerId]; last=0; }
+el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+el.addEventListener('pointermove',function(e){
+  var prev=pts[e.pointerId]; if(!prev) return;
+  var dx=e.clientX-prev[0], dy=e.clientY-prev[1]; pts[e.pointerId]=[e.clientX,e.clientY];
+  var keys=Object.keys(pts);
+  if(keys.length===1){ theta-=dx*0.006; phi=Math.min(1.3,Math.max(0.15,phi-dy*0.005)); }
+  else{ var a=pts[keys[0]], b=pts[keys[1]], d=Math.hypot(a[0]-b[0],a[1]-b[1]); if(last) zoom(last/d); last=d; }
+});
+function zoom(f){ radius=goalR=Math.min(base*1.6,Math.max(20,goalR*f)); }
+el.addEventListener('wheel',function(e){ e.preventDefault(); zoom(e.deltaY>0?1.1:0.9); },{passive:false});
+
+var v=new THREE.Vector3();
+function place(){
+  var w=stage.clientWidth, h=stage.clientHeight, on=ids(), boxes=[];
+  var items=Object.keys(P).map(function(key){ v.copy(tops[key]).project(camera); return {key:key, x:(v.x+1)/2*w, y:(1-v.y)/2*h, z:v.z}; });
+  items.sort(function(a,b){ return b.y-a.y; });
+  items.forEach(function(it){
+    var show=on.indexOf(it.key)>=0 && it.z<1;
+    labels[it.key].style.display=show?'':'none'; leads[it.key].style.display='none';
+    if(!show) return;
+    var l=labels[it.key], lw=l.offsetWidth, lh=l.offsetHeight, x=Math.min(w-lw/2-4,Math.max(lw/2+4,it.x)), y=it.y;
+    for(var n=0;n<12;n++){
+      var hit=boxes.some(function(b){ return Math.abs(b.x-x)<(b.w+lw)/2+2 && Math.abs(b.y-y)<lh+2; });
+      if(!hit) break; y-=lh+3;
+    }
+    boxes.push({x:x,y:y,w:lw});
+    l.style.left=x+'px'; l.style.top=y+'px';
+    var d=leads[it.key].style; d.display=(it.y-y>2)?'':'none'; d.left=it.x+'px'; d.top=y+'px'; d.height=Math.max(0,it.y-y)+'px';
+  });
+}
+(function loop(){
+  target.lerp(goal,0.08); radius+=(goalR-radius)*0.08;
+  camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta), target.y+radius*Math.cos(phi), target.z+radius*Math.sin(phi)*Math.cos(theta));
+  camera.lookAt(target);
+  renderer.render(scene,camera); place();
+  requestAnimationFrame(loop);
+})();
+})();
+</script>
+</body>
+</html>
