@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박가네 식구들 여행 제안</title>
+<meta name="description" content="2월 16일부터 베트남 푸꾸옥 4박. 사진, 3D 지도, 날짜별 일정, 비용을 한 번에 봐요.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="박가네 식구들 여행 제안">
+<meta property="og:description" content="2월 16일부터 베트남 푸꾸옥 4박. 사진, 3D 지도, 날짜별 일정, 비용을 한 번에 봐요.">
+<meta property="og:url" content="https://qkrwown88.github.io/park-family-trip/">
+<meta property="og:image" content="https://qkrwown88.github.io/park-family-trip/img/pq-resort-1.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="640">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 배치: 한 줄 단(최대 1040px). 큰 사진과 요약, 3D 지도, 상세(항공-숙소-일정-맛집-비용) 순서 */
+  --bg:#F1F5F3; --surface:#FFFFFF; --surface-2:#E7EEEB; --ink:#11272C; --muted:#56696D; --line:#D3DFDB;
+  --accent:#0A7780; --accent-soft:#D9EEEC; --sun:#C9861A; --sun-soft:#F6E9CF; --stone:#8FA3A4;
+  --ok:#2B7A4B; --ok-soft:#DDEFE3; --warn:#9A5F08; --warn-soft:#F7EACD; --bad:#B23F36; --bad-soft:#F6DEDA;
+  --p1:#0A7780; --p2:#2C5AA8; --p3:#4A7A2E;
+  --font-display:'Gowun Batang','Noto Serif KR','Batang',serif;
+  --font-body:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0B181B; --surface:#12252A; --surface-2:#1A3237; --ink:#E4EFED; --muted:#9BB0B2; --line:#294441;
+    --accent:#4FC4C9; --accent-soft:#143A3D; --sun:#E7B55A; --sun-soft:#3A2F16; --stone:#6F8687;
+    --ok:#6CC38E; --ok-soft:#173326; --warn:#E3B04F; --warn-soft:#3A2E13; --bad:#EE8A7F; --bad-soft:#3E1F1C;
+    --p1:#4FC4C9; --p2:#86AEEB; --p3:#9CCB78;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B181B; --surface:#12252A; --surface-2:#1A3237; --ink:#E4EFED; --muted:#9BB0B2; --line:#294441;
+  --accent:#4FC4C9; --accent-soft:#143A3D; --sun:#E7B55A; --sun-soft:#3A2F16; --stone:#6F8687;
+  --ok:#6CC38E; --ok-soft:#173326; --warn:#E3B04F; --warn-soft:#3A2E13; --bad:#EE8A7F; --bad-soft:#3E1F1C;
+  --p1:#4FC4C9; --p2:#86AEEB; --p3:#9CCB78;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.3}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* 머리말 */
+.top{padding:40px 0 20px}
+.eyebrow{font-size:.875rem;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.top h1{font-size:clamp(1.9rem,5vw,2.75rem);margin:8px 0 12px}
+.lede{max-width:40em;color:var(--muted)}
+
+/* 바로가기 */
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav ul{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;white-space:nowrap;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:.875rem;font-weight:500}
+.nav a:hover{border-color:var(--accent);color:var(--accent)}
+
+section{padding:36px 0 8px;scroll-margin-top:56px}
+.sec-title{font-size:1.5rem;margin-bottom:6px}
+.sec-sub{color:var(--muted);margin-bottom:20px;max-width:44em}
+
+/* 먼저 알아둘 것 */
+.finding{background:var(--warn-soft);border-left:5px solid var(--warn);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.finding h2{font-size:1.25rem}
+.finding li{position:relative;padding-left:18px}
+.finding li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.finding strong{font-weight:600}
+.pick{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.pick h3{font-size:1.1rem;margin-bottom:8px}
+.pick ol{display:flex;flex-direction:column;gap:6px;counter-reset:pk}
+.pick li{counter-increment:pk;display:grid;grid-template-columns:1.75rem 1fr;gap:8px}
+.pick li::before{content:counter(pk);font-family:var(--font-display);font-weight:700;color:var(--accent)}
+
+/* 비교 */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.875rem;font-weight:500;padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--pc);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.card .no{font-family:var(--font-display);font-weight:700;color:var(--pc);font-size:.95rem}
+.card h3{font-size:1.4rem}
+.card .tag{color:var(--muted);font-size:.9rem}
+.facts{display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.facts li{display:grid;grid-template-columns:3.4rem 1fr;gap:8px}
+.facts .k{color:var(--muted)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.8rem;font-weight:600}
+.pill.good{background:var(--ok-soft);color:var(--ok)}
+.pill.fair{background:var(--accent-soft);color:var(--accent)}
+.pill.caution{background:var(--warn-soft);color:var(--warn)}
+.card .total{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.card .total .big{font-size:1.45rem;font-weight:600}
+.card .total small{display:block;color:var(--muted);font-size:.8rem}
+.card .more{font-size:.9rem;font-weight:500}
+
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:16px}
+.chart h3{font-size:1.1rem;margin-bottom:4px}
+.chart .note{color:var(--muted);font-size:.85rem;margin-bottom:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin-bottom:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cb{display:flex;flex-direction:column;gap:10px}
+.cb-row{display:grid;grid-template-columns:4.2rem minmax(0,1fr) 7.2rem;gap:10px;align-items:center;font-size:.9rem}
+.cb-name{font-weight:600;color:var(--pc)}
+.cb-track{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--surface-2)}
+.cb-seg{height:100%}
+.s-air{background:var(--accent)} .s-stay{background:var(--sun)} .s-local{background:var(--stone)}
+.cb-val{text-align:right;font-weight:600}
+.tt-group{font-size:.8rem;font-weight:600;color:var(--muted);margin:14px 0 6px}
+.tt{display:flex;flex-direction:column;gap:6px}
+.tt-row{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:10px;align-items:center;font-size:.9rem}
+.tt-track{position:relative;height:28px;background:var(--surface-2);border-radius:6px}
+.tt-tick{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.tt-bar{position:absolute;top:6px;height:16px;border-radius:8px;background:var(--pc)}
+.tt-lab{position:absolute;top:4px;line-height:20px;font-size:.75rem;white-space:nowrap}
+.tt-axis{position:relative;height:18px;font-size:.7rem;color:var(--muted)}
+.tt-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tt-axis span:first-child{transform:none}
+.tt-axis span:last-child{transform:translateX(-100%)}
+
+/* 안별 상세 */
+.plan{border-top:1px solid var(--line);margin-top:28px}
+.plan-head{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;margin-bottom:18px}
+.plan-no{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--bg);background:var(--pc);border-radius:8px;padding:4px 12px}
+.plan-head h2{font-size:1.9rem}
+.plan-head .country{font-family:var(--font-body);font-size:.95rem;font-weight:500;color:var(--muted);margin-left:4px}
+.plan-tag{color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.badges li{font-size:.8rem;font-weight:600;color:var(--pc);border:1px solid var(--pc);border-radius:999px;padding:2px 10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.box>h3{font-size:1.1rem;margin-bottom:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.box>h3 small{font-family:var(--font-body);font-weight:400;font-size:.8rem;color:var(--muted)}
+.air-name{font-weight:600}
+.air-seat{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.legs{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.leg{display:grid;grid-template-columns:3.6rem 1fr;gap:10px;padding:10px 12px;border-radius:8px;background:var(--surface-2)}
+.leg .k{font-size:.8rem;font-weight:600;color:var(--pc);padding-top:2px}
+.leg .t{font-weight:600}
+.leg .d{font-size:.82rem;color:var(--muted)}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:10px}
+.price b{font-size:1.4rem;font-weight:600}
+.price span{font-size:.82rem;color:var(--muted)}
+.notes{display:flex;flex-direction:column;gap:5px;font-size:.87rem;color:var(--muted);margin-bottom:12px}
+.notes li{position:relative;padding-left:14px}
+.notes li::before{content:"";position:absolute;left:2px;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--stone)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;padding:7px 13px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);background:transparent;text-decoration:none;font-size:.85rem;font-weight:600}
+.btn.main{background:var(--accent);color:var(--bg)}
+.btn:hover{filter:brightness(1.08)}
+.stays{display:flex;flex-direction:column;gap:10px}
+.stay{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.stay[aria-pressed="true"]{border-color:var(--pc);background:var(--surface-2)}
+.stay .row1{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;justify-content:space-between}
+.stay .nm{font-weight:600}
+.stay .tier{font-size:.75rem;font-weight:600;color:var(--pc);border:1px solid var(--pc);border-radius:999px;padding:0 8px;margin-right:6px}
+.stay .pr{font-weight:600}
+.stay .ds{font-size:.85rem;color:var(--muted);margin-top:4px}
+.stay .mt{font-size:.8rem;color:var(--muted);margin-top:4px}
+.stay-link{font-size:.85rem;margin:-4px 0 4px 2px}
+.hint{font-size:.8rem;color:var(--muted);margin-top:10px}
+.days{display:flex;flex-direction:column;gap:14px}
+.day{display:grid;grid-template-columns:4.4rem 1fr;gap:12px}
+.day .dt{font-family:var(--font-display);font-weight:700;color:var(--pc);line-height:1.35}
+.day .dt small{display:block;font-family:var(--font-body);font-weight:500;font-size:.75rem;color:var(--muted)}
+.day h4{margin:0 0 4px;font-size:1rem;font-weight:600;font-family:var(--font-body)}
+.day li{display:grid;grid-template-columns:3.3rem 1fr;gap:8px;font-size:.9rem;padding:2px 0}
+.day li .tm{color:var(--muted);font-variant-numeric:tabular-nums}
+.eats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.eat{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.eat a{font-weight:600;text-decoration:none}
+.eat a:hover{text-decoration:underline}
+.eat p{font-size:.85rem;color:var(--muted)}
+.cost{width:100%;border-collapse:collapse;font-size:.92rem}
+.cost td{padding:7px 0;border-bottom:1px solid var(--line)}
+.cost td:last-child{text-align:right;font-weight:500;white-space:nowrap}
+.cost .tagc{font-size:.72rem;font-weight:600;border-radius:999px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.cost .v{background:var(--ok-soft);color:var(--ok)}
+.cost .e{background:var(--surface-2);color:var(--muted)}
+.cost tr.sum td{border-bottom:0;padding-top:12px;font-weight:600;font-size:1.1rem}
+.warns{display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.warns li{position:relative;padding-left:18px}
+.warns li::before{content:"";position:absolute;left:2px;top:.7em;width:7px;height:7px;border-radius:2px;background:var(--warn)}
+
+/* 빠진 후보 */
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table.drop{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
+.drop th,.drop td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.drop th{font-size:.8rem;color:var(--muted);font-weight:600;background:var(--surface-2)}
+.drop tr:last-child td{border-bottom:0}
+.st{font-weight:600;white-space:nowrap}
+.st.no{color:var(--bad)} .st.yes{color:var(--ok)} .st.half{color:var(--warn)}
+
+/* 예약 순서 */
+.steps{display:flex;flex-direction:column;gap:10px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:2.2rem 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.steps li::before{content:counter(st);font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--accent);line-height:1.3}
+.steps b{font-weight:600}
+.steps p{font-size:.9rem;color:var(--muted)}
+
+/* 사진 띠 */
+.shots-wrap{position:relative;margin-bottom:16px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.shot{flex:0 0 min(78%,330px);min-width:0;margin:0;scroll-snap-align:start}
+.shot img{display:block;width:100%;height:215px;object-fit:cover;border-radius:10px;background:var(--surface-2)}
+.shot figcaption{font-size:.82rem;color:var(--muted);padding:6px 2px 0;line-height:1.45}
+.shot figcaption b{color:var(--ink);font-weight:600;margin-right:6px}
+.shot figcaption a{display:block;font-size:.72rem;color:var(--muted)}
+.shots-nav{position:absolute;right:8px;top:8px;display:flex;gap:6px}
+.shots-nav button,.m3-zoom button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 1.05rem/1 var(--font-body);cursor:pointer}
+.shots-nav button:hover,.m3-zoom button:hover{border-color:var(--accent);color:var(--accent)}
+.shots-note{font-size:.8rem;color:var(--muted);margin-top:2px}
+
+/* 3D 지도 */
+#map3d{--sky-top:#8fcbe8;--sky-low:#cfeaf0;--sky-night:0}
+.m3-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.m3-daysel{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface);scrollbar-width:none}
+.m3-daysel::-webkit-scrollbar{display:none}
+.m3-daysel button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.875rem;font-weight:500;padding:6px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.m3-daysel button[aria-pressed="true"]{background:var(--p1);color:var(--bg)}
+.m3-play{border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:.85rem;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
+.m3-play[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.m3{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.m3-stage{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(var(--sky-top) 0%,var(--sky-low) 42%,var(--sky-low) 100%)}
+.m3-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+.m3-stage canvas:active{cursor:grabbing}
+.m3-stage.m3-off canvas,.m3-stage.m3-off .m3-zoom,.m3-stage.m3-off .m3-compass{display:none}
+.m3-labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.m3-l{position:absolute;left:0;top:0;visibility:hidden;pointer-events:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font:500 .75rem/1.25 var(--font-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 6px;cursor:pointer;will-change:transform}
+.m3-l i,.m3-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--kc)}
+.m3-l .nb{font-weight:700;font-size:.7rem;color:var(--surface);background:var(--ink);border-radius:999px;padding:0 6px;font-variant-numeric:tabular-nums}
+.m3-l.dim{opacity:.6}
+.m3-l.sel{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun)}
+.k-stay{--kc:#E0A030}.k-see{--kc:#12A3AE}.k-eat{--kc:#E2674C}.k-beach{--kc:#3D8FE0}.k-move{--kc:#6B7C8C}
+.m3-zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
+.m3-zoom button{font-size:1.1rem}
+.m3-zoom .home{font-size:.7rem;font-weight:600}
+.m3-compass{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;pointer-events:none}
+.m3-compass span{display:block;font:700 .7rem/1 var(--font-body);color:var(--bad);padding-bottom:9px;position:relative}
+.m3-compass span::after{content:"";position:absolute;left:50%;top:11px;width:2px;height:9px;margin-left:-1px;background:var(--muted);border-radius:1px}
+.m3-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#11272C;font-size:.9rem}
+.m3-fallback[hidden]{display:none}
+.m3-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.m3-head h3{font-size:1.15rem;margin-bottom:4px}
+.m3-head p{font-size:.88rem;color:var(--muted)}
+.m3-card{background:var(--surface);border:1.5px solid var(--sun);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.m3-card[hidden]{display:none}
+.m3-card h4{margin:0;font-size:1.05rem;font-family:var(--font-display)}
+.m3-card p{font-size:.88rem}
+.m3-card .m3-kind{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--muted)}
+.m3-card .m3-t{color:var(--muted)}
+.m3-ph{margin:0 0 4px;width:100%}
+.m3-ph img{display:block;width:100%;height:auto;max-height:210px;object-fit:cover;border-radius:8px;background:var(--surface-2)}
+.m3-ph figcaption{font-size:.7rem;color:var(--muted);padding-top:3px}
+.m3-ph figcaption a{color:var(--muted)}
+.m3-stops{display:flex;flex-direction:column;gap:6px}
+.m3-stop{display:grid;grid-template-columns:1.5rem 2.9rem minmax(0,1fr);gap:8px;align-items:baseline;width:100%;text-align:left;font:inherit;font-size:.9rem;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+.m3-stop:hover{border-color:var(--p1)}
+.m3-stop[aria-current="true"]{border-color:var(--sun);background:var(--surface-2)}
+.m3-stop .m3-dot{align-self:center;justify-self:center}
+.m3-nb{font-family:var(--font-display);font-weight:700;color:var(--p1);text-align:center}
+.m3-tm{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.m3-tx b{font-weight:600}
+.m3-tx small{display:block;font-size:.8rem;color:var(--muted)}
+.m3-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);margin-top:10px}
+.m3-legend span{display:inline-flex;align-items:center;gap:5px}
+.m3-legend .line{width:18px;height:4px;border-radius:2px;background:#ffb53d}
+
+/* 가족용 페이지: 큰 사진과 요약 */
+.hero{margin:22px 0 0}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:400px;object-fit:cover;border-radius:14px;background:var(--surface-2)}
+.hero figcaption{font-size:.8rem;color:var(--muted);padding-top:6px}
+.hero figcaption a{color:var(--muted)}
+.keyfacts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.keyfacts li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.keyfacts .k{font-size:.75rem;font-weight:600;color:var(--accent)}
+.keyfacts b{font-weight:600;line-height:1.35}
+.keyfacts .s{font-size:.8rem;color:var(--muted);line-height:1.45}
+.box{scroll-margin-top:64px}
+@media (max-width:860px){.keyfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.keyfacts li:last-child{grid-column:1/-1}}
+
+footer{padding:32px 0 56px;color:var(--muted);font-size:.82rem}
+footer p{max-width:60em;margin-bottom:6px}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) #map3d{--sky-top:#0d2632;--sky-low:#1a3a45;--sky-night:1}
+}
+:root[data-theme="dark"] #map3d{--sky-top:#0d2632;--sky-low:#1a3a45;--sky-night:1}
+@media (max-width:860px){
+  .m3{grid-template-columns:1fr}
+  .m3-stage{aspect-ratio:1/1}
+  .cards{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .badges{margin-left:0}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .eats{grid-template-columns:1fr}
+  .cb-row{grid-template-columns:3.4rem minmax(0,1fr);row-gap:2px}
+  .cb-val{grid-column:2;text-align:left}
+  .tt-row{grid-template-columns:3.4rem minmax(0,1fr)}
+  .day{grid-template-columns:1fr;gap:4px}
+  .day .dt small{display:inline;margin-left:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">2027년 2월 16일(화) ~ 21일(일) 아침 · 4인 · 비즈니스석 · 풀빌라</p>
+    <h1>박가네 식구들 여행 제안</h1>
+    <p class="lede">이번 2월에는 베트남 푸꾸옥으로 가면 어떨까요? 2월 날씨가 가장 좋은 섬에서, 수영장 딸린 빌라를 우리 식구끼리 통째로 쓰는 4박 계획이에요.</p>
+    <figure class="hero">
+      <img src="img/pq-resort-1.jpg" alt="바다로 뻗은 곶 위에 빌라가 늘어선 프리미어 빌리지 푸꾸옥 리조트" width="960" height="640">
+      <figcaption>묵을 곳으로 고른 프리미어 빌리지. 곶 전체가 리조트예요. <a href="https://commons.wikimedia.org/wiki/File:Premier-village-phu-quoc-resort5-hon-thom.jpg" target="_blank" rel="noopener">사진 Vivu Vietnam · CC BY-SA 4.0</a></figcaption>
+    </figure>
+    <ul class="keyfacts">
+      <li><span class="k">언제</span><b>2/16(화) 새벽 출발</b><span class="s">2/21(일) 아침 인천 도착 · 현지 4박</span></li>
+      <li><span class="k">비행</span><b>비즈니스석 직항 6시간</b><span class="s">썬푸꾸옥항공 · 인천 ↔ 푸꾸옥</span></li>
+      <li><span class="k">숙소</span><b>3베드룸 풀빌라</b><span class="s">전용 수영장 · 바다가 양쪽에</span></li>
+      <li><span class="k">2월 날씨</span><b>건기, 27~31℃</b><span class="s">맑고 바다가 잔잔해요</span></li>
+      <li><span class="k">예상 비용</span><b class="num" id="kfTotal">4인 약 1,376만 원</b><span class="s">항공 + 숙소 + 현지 비용(예상)</span></li>
+    </ul>
+  </div>
+</header>
+
+<nav class="nav" aria-label="바로가기">
+  <div class="wrap">
+    <ul>
+      <li><a href="#map3d">3D 지도</a></li>
+      <li><a href="#plan-phuquoc">사진</a></li>
+      <li><a href="#sec-air">항공·숙소</a></li>
+      <li><a href="#sec-days">날짜별 일정</a></li>
+      <li><a href="#sec-eats">맛집</a></li>
+      <li><a href="#sec-cost">비용</a></li>
+      <li><a href="#steps">준비 순서</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="map3d">
+    <h2 class="sec-title">푸꾸옥, 3D 지도로 보기</h2>
+    <p class="sec-sub">섬을 손가락이나 마우스로 잡고 돌려 보세요. 날짜를 누르면 그날 다니는 길이 그려지고, 핀이나 오른쪽 목록을 누르면 그곳 설명이 나옵니다. 섬은 남북으로 약 50km예요.</p>
+    <div class="m3-bar">
+      <div class="m3-daysel" id="m3days" role="group" aria-label="날짜 고르기"></div>
+      <button type="button" class="m3-play" id="m3play" aria-pressed="false">하루씩 자동으로 보기</button>
+    </div>
+    <div class="m3">
+      <div>
+        <div class="m3-stage" id="m3stage">
+          <canvas id="m3canvas" tabindex="0" role="img" aria-label="푸꾸옥 섬 3D 지도. 화살표 키로 돌리고 더하기 빼기 키로 확대와 축소를 합니다. 같은 내용이 옆의 일정 목록에 글로 있습니다."></canvas>
+          <div class="m3-labels" id="m3labels" aria-hidden="true"></div>
+          <div class="m3-compass" aria-hidden="true"><span id="m3compass">N</span></div>
+          <div class="m3-zoom">
+            <button type="button" id="m3zin" aria-label="확대">+</button>
+            <button type="button" id="m3zout" aria-label="축소">−</button>
+            <button type="button" id="m3home" class="home" aria-label="처음 방향으로">처음</button>
+          </div>
+          <p class="m3-fallback" id="m3fallback" hidden>이 기기에서는 3D 지도를 띄우지 못했어요. 일정 목록은 그대로 볼 수 있습니다.</p>
+        </div>
+        <div class="m3-legend" aria-hidden="true">
+          <span><i class="m3-dot k-stay"></i>숙소</span><span><i class="m3-dot k-see"></i>볼거리</span><span><i class="m3-dot k-eat"></i>맛집</span><span><i class="m3-dot k-beach"></i>바다</span><span><i class="m3-dot k-move"></i>공항</span><span><i class="line"></i>그날 다니는 길</span>
+        </div>
+        <p class="hint">섬 모양, 산 높이, 장소 위치는 알아보기 쉽게 단순하게 그린 것이고 이동 시간은 예상이에요. 확대는 + 버튼, 두 손가락 벌리기, 또는 Ctrl+휠로 합니다.</p>
+      </div>
+      <aside class="m3-side" aria-label="날짜별 가는 곳">
+        <div class="m3-head"><h3 id="m3title"></h3><p id="m3sub"></p></div>
+        <div class="m3-card" id="m3card" hidden></div>
+        <ol class="m3-stops" id="m3stops"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <div id="plans"></div>
+
+  <section id="steps">
+    <h2 class="sec-title">가기로 하면, 이런 순서로 준비해요</h2>
+    <p class="sec-sub">비즈니스석이 8자리뿐인 비행기라 네 자리는 금방 빠질 수 있어요. 그래서 항공권을 먼저 잡습니다.</p>
+    <ol class="steps">
+      <li><div><b>의견 모으기</b><p>이 계획이 괜찮은지, 빼고 싶은 일정이나 더 가고 싶은 곳이 있는지 알려 주세요.</p></div></li>
+      <li><div><b>항공권 먼저 결제</b><p>좌석이 남았는지 다시 확인한 뒤 항공사 공식 사이트에서 결제해요. 변경·환불 조건도 같이 봅니다.</p></div></li>
+      <li><div><b>숙소는 무료 취소 요금으로</b><p>침실 수와 전용 수영장을 확인하고, 취소할 수 있는 요금으로 먼저 잡아 둡니다.</p></div></li>
+      <li><div><b>공항 픽업 예약</b><p>항공편 번호를 리조트에 알려 차량을 예약해요.</p></div></li>
+      <li><div><b>여권 확인</b><p>네 명 모두 여권 유효기간이 6개월 이상 남아 있어야 해요. 베트남은 비자 없이 갈 수 있지만, 출발 전에 최신 규정을 한 번 더 확인합니다.</p></div></li>
+      <li><div><b>쇼 예매</b><p>키스 오브 더 씨 쇼는 미리 예매하는 편이 안전해요.</p></div></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>항공 금액과 좌석은 구글 항공편 검색에서 성인 4명·비즈니스·직항 조건으로 2026년 12월 24일 밤에 조회했어요.</p>
+    <p>숙소 금액은 호텔스닷컴에서 2/16~2/20, 성인 4명·객실 1개 조건의 최저가(세금·수수료 포함 총액)예요. 객실 종류는 링크에서 다시 확인해 주세요.</p>
+    <p>현지 비용, 날씨, 일정 소요 시간은 예상치입니다. 항공과 숙소 요금은 수시로 바뀌니 결제 전 화면의 금액이 기준이에요.</p>
+    <p>사진은 위키미디어 공용에 누구나 쓸 수 있게 공개된 것이고, 각 사진 아래에 찍은 사람과 이용 조건을 적었습니다. 3D 지도는 three.js로 그렸고 섬 모양과 위치는 단순화한 것입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var H='?chkin=2027-02-16&chkout=2027-02-20&rm1=a4';
+  var GF='https://www.google.com/travel/flights/search?hl=ko&curr=KRW&gl=KR&tfs=';
+  var SK=function(to,back){return 'https://www.skyscanner.co.kr/transport/flights/icn/'+to+'/270216/'+back+'/?adultsv2=4&cabinclass=business&rtn=1&preferdirects=true';};
+  var MAP=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);};
+
+  // 사진: 위키미디어 공용의 자유 이용 사진. [제목, 설명, 찍은 사람, 이용 조건, 원본 주소 끝부분, 가로, 세로]
+  var CM='https://commons.wikimedia.org/wiki/File:';
+  var SHOTS={};
+  [['pq-resort-1','프리미어 빌리지','추천 숙소. 곶 전체가 리조트예요','Vivu Vietnam','CC BY-SA 4.0','Premier-village-phu-quoc-resort5-hon-thom.jpg',960,640],
+   ['pq-resort-2','프리미어 빌리지 빌라','바위 절벽 쪽 빌라들','Vivu Vietnam','CC BY-SA 4.0','Premier-village.jpg',960,640],
+   ['pq-sao-beach','사오 비치','마지막 날 오후에 들르는 해변','Trantuonglam','CC BY-SA 4.0','Bai-sao-phu-quoc-tuonglamphotos.jpg',960,540],
+   ['pq-cable-car','혼똔 케이블카','바다 위 7.9km를 건너요','Vivu Vietnam','CC BY-SA 4.0','Hon_Thom_Cable_Car_aerial_view_Phu_Quoc_Island_Vietnam.jpg',960,640],
+   ['pq-kiss-bridge','키스 브리지','선셋타운의 일몰 명소','Vivu Vietnam','CC BY 4.0','Kiss_Bridge_Phu_Quoc_aerial_sunset_view.jpg',960,640],
+   ['pq-sunset-town','선셋타운','지중해풍 거리','Vivu Vietnam','CC BY-SA 4.0','Sunset-town-phu-quoc-1.jpg',960,640],
+   ['pq-night-show','키스 오브 더 씨 쇼','밤에 열리는 쇼와 불꽃놀이','Vivu Vietnam','CC BY-SA 4.0','Sunset_Town_Phu_Quoc_at_night.jpg',960,719],
+   ['pq-grand-world','그랜드월드','북부의 운하 거리','松岡明芳','CC BY-SA 4.0','2023-07-30_Grand_World_Ph%C3%BA_Qu%E1%BB%91c_DSCF2045.jpg',960,640],
+   ['pq-vinwonders','빈원더스','북부 테마파크. 관람차에서 본 모습','lol1VNIO','CC BY-SA 4.0','VinWonders_Phu_Quoc_from_ferris_wheel.jpg',960,720],
+   ['pq-dinh-cau','딘꺼우 사원','즈엉동 바닷가','Sketyl none','CC BY 2.0','Dinh_C%E1%BA%ADu_(37111073673).jpg',960,638],
+   ['pq-night-market','즈엉동 야시장','해산물 구이 골목','Tonbi ko','CC BY-SA 4.0','Night_market_in_Phu_Quoc.jpg',960,703],
+   ['pq-bun-quay','분꿔이','푸꾸옥 명물 쌀국수','Phương Huy','CC BY-SA 4.0','B%C3%BAn_qu%E1%BA%ADy_%E1%BB%9F_qu%C3%A1n_Qu%C3%AA_T%C3%B4i_ng%C3%A0y_15_th%C3%A1ng_10_n%C4%83m_2018_(3).jpg',960,1115],
+   ['pq-sun-airways','썬푸꾸옥항공 A321','타고 갈 항공사의 비행기','Dltl2010','CC0','VN-A285_(11_Aug_2026).jpg',960,640],
+   ['pq-airport','푸꾸옥 국제공항','','Tonbi ko','CC BY-SA 4.0','Phu_Quoc_International_Airport.JPG',960,635],
+  ].forEach(function(r){SHOTS[r[0]]={cap:r[1],note:r[2],by:r[3],lic:r[4],src:CM+r[5],w:r[6],h:r[7]};});
+  window.TRIP_SHOTS=SHOTS;
+
+  var PLANS=[
+  { id:'phuquoc', no:1, color:'p1', name:'푸꾸옥', country:'베트남',
+    shots:['pq-resort-1','pq-resort-2','pq-sun-airways','pq-cable-car','pq-kiss-bridge','pq-sunset-town','pq-night-show','pq-sao-beach','pq-grand-world','pq-vinwonders','pq-dinh-cau','pq-night-market','pq-bun-quay','pq-airport'],
+    tagline:'2월 날씨가 가장 좋은 섬. 3베드룸 풀빌라를 통째로',
+    badges:['건기 한가운데','비행 6시간','전용 수영장'],
+    fit:'날씨 걱정 없이 수영과 휴양이 먼저인 가족',
+    weather:{lv:'good', short:'건기', text:'맑고 바다가 잔잔해요. 27~31℃'},
+    local:2350000,
+    localRows:[['식비',1200000],['공항 픽업·택시',250000],['입장료·쇼·마사지',900000]],
+    flight:{
+      airline:'썬푸꾸옥항공 (Sun PhuQuoc Airways)', short:'썬푸꾸옥항공 직항', hours:'6시간',
+      seat:'A321 · 비즈니스 8석 · 깊게 젖혀지는 가죽 좌석 (완전히 눕는 침대형은 아님)',
+      legs:[
+        {k:'가는 편',t:'2/16(화) 06:25 인천 → 10:25 푸꾸옥',d:'6시간 · 직항'},
+        {k:'오는 편',t:'2/21(일) 02:40 푸꾸옥 → 09:55 인천',d:'5시간 15분 · 직항 · 20일 밤에 공항으로 출발'}
+      ],
+      price:7185623,
+      notes:['2/16 01:45 출발편으로 바꾸면 ₩6,737,458',
+             '20일 오전까지 한국에 와야 하면 2/20 02:40편(19일 밤 출발)이 ₩7,198,352',
+             '대한항공(2/16 18:25 출발)은 비즈니스가 1석만 조회돼 4인 예약이 안 돼요'],
+      links:[['구글 항공편에서 같은 조건 열기',GF+'GhwSCjIwMjctMDItMTYoAGoFEgNJQ05yBRIDUFFDGhwSCjIwMjctMDItMjEoAGoFEgNQUUNyBRIDSUNOQgQBAQEBSAOYAQE',1],
+             ['스카이스캐너',SK('pqc','270221')],
+             ['썬푸꾸옥항공 공식','https://www.sunphuquocairways.com/kr/ko']],
+      tt:{out:[6.417,6.0,'06:25 → 10:25'], back:[10.667,5.25,'02:40 → 09:55']}
+    },
+    stays:[
+      {tier:'추천', name:'프리미어 빌리지 푸꾸옥 리조트', total:4219880, night:913394, rate:'9.0', rev:'204',
+       desc:'섬 남쪽 끝 곶 전체가 리조트예요. 전 객실이 전용 수영장 딸린 빌라이고 바다가 양쪽에 있어요. 선셋타운과 케이블카가 차로 10분.',
+       room:'이 날짜엔 3베드룸 풀빌라부터 나와요', url:'https://kr.hotels.com/ho732588448/peulimieo-billiji-pukkuog-lijoteu-maenijideu-bai-akoleuhotel-pukkuog-beteunam/'},
+      {tier:'실속', name:'뉴월드 푸꾸옥 리조트', total:3186416, night:689701, rate:'9.0', rev:'322',
+       desc:'고운 백사장으로 유명한 켐 비치 앞. 전 객실이 풀빌라예요.',
+       room:'침실 수는 링크에서 확인', url:'https://kr.hotels.com/ho2129872608/new-world-phu-quoc-resort-pukkuog-beteunam/'},
+      {tier:'대형 리조트', name:'인터컨티넨탈 푸꾸옥 롱비치', total:4577864, night:964138, rate:'9.4', rev:'510',
+       desc:'롱비치의 큰 리조트. 수영장과 식당이 많아 리조트 안에서 다 해결돼요.',
+       room:'4인 1실 최저가. 객실 종류는 링크에서 확인', url:'https://kr.hotels.com/ho688227200/inteokeontinental-pukkuog-long-bichi-lijoteu-ihg-hotel-pukkuog-beteunam/'}
+    ],
+    days:[
+      {d:'2/16',w:'화',h:'도착해서 빌라에서 쉬기',it:[['04:00','인천공항 도착. 전날 공항 근처에서 자면 편해요'],['06:25','인천 출발, 10:25 푸꾸옥 도착'],['11:30','리조트에 짐 맡기고 점심'],['15:00','체크인, 전용 수영장'],['저녁','리조트 식당 또는 선셋타운']]},
+      {d:'2/17',w:'수',h:'혼똔섬 케이블카와 선셋타운',it:[['오전','바다 위 7.9km 케이블카로 혼똔섬. 워터파크와 해변'],['오후','빌라에서 낮잠'],['일몰','선셋타운 키스 브리지'],['밤','키스 오브 더 씨 쇼와 불꽃놀이 (시간·휴무일은 예매 때 확인)']]},
+      {d:'2/18',w:'목',h:'북부 나들이',it:[['08:30','출발. 북쪽 끝까지 차로 약 1시간 20분'],['오전','빈펄 사파리 또는 빈원더스 중 하나'],['점심','바로 옆 그랜드월드에서 점심, 운하 산책'],['16:00','즈엉동으로 내려와 분꿔이 (즉석 어묵 쌀국수)'],['일몰','딘꺼우 사원'],['저녁','즈엉동 야시장 해산물 구이. 숙소까지 약 50분']]},
+      {d:'2/19',w:'금',h:'섬 호핑과 스파',it:[['오전','남부 섬 스노클링 반나절 또는 켐 비치'],['오후','스파와 마사지'],['저녁','크랩 하우스 또는 MEO 키친']]},
+      {d:'2/20',w:'토',h:'마지막 날, 밤 비행기',it:[['오전','늦잠과 수영'],['12:00','체크아웃. 늦은 체크아웃을 미리 요청'],['오후','사오 비치, 해변 카페'],['저녁','씬짜오에서 해산물'],['23:30','공항으로. 02:40 출발, 09:55 인천']]}
+    ],
+    eats:[
+      ['MEO 키친','반쎄오·쌀국수·해산물 볶음밥. 한국인 입맛에 잘 맞고 대기가 길 때가 있어요','MEO Kitchen Phu Quoc'],
+      ['분꿔이 끼엔써이','푸꾸옥 명물. 즉석에서 빚은 어묵에 육수를 부어 먹는 쌀국수','Bún Quậy Kiến Xây Phú Quốc'],
+      ['씬짜오','즈엉동 바닷가 해산물 식당. 일몰 시간이 좋아요','Xin Chào Seafood Restaurant Phú Quốc'],
+      ['크랩 하우스 (냐게)','게와 새우를 통에 담아 내는 해산물 집','Nhà Ghẹ Phú Quốc Crab House'],
+      ['즈엉동 야시장','성게·가리비·오징어 구이, 땅콩, 철판 아이스크림','Chợ đêm Phú Quốc'],
+      ['수라 (선셋타운)','삼겹살·김치찌개. 한식이 당길 때','수라 선셋타운 푸꾸옥']
+    ],
+    warns:['인천 출발이 06:25라 공항에 04:00쯤 도착해야 해요. 전날 공항 근처 숙박을 권해요.',
+           '귀국편이 21일 02:40이라 20일 체크아웃 뒤 기다리는 시간이 길어요. 늦은 체크아웃을 받거나 1박을 더 잡으면 편합니다.',
+           '2026년 4월에 인천 노선을 연 새 항공사예요. 좌석은 넓지만 완전히 눕지는 않아요.',
+           '대한항공으로는 이 날짜에 4인 비즈니스가 안 됩니다.']
+  }];
+
+  var state={per:4, sel:{phuquoc:0}};
+  try{var s=JSON.parse(sessionStorage.getItem('park-trip-sel')||'null'); if(s&&s.sel){for(var k in state.sel){if(typeof s.sel[k]==='number')state.sel[k]=s.sel[k];}}}catch(e){}
+  function save(){try{sessionStorage.setItem('park-trip-sel',JSON.stringify(state));}catch(e){}}
+
+  function dv(){return state.per===4?1:4;}
+  function won(n){return '₩'+Math.round(n/dv()).toLocaleString('ko-KR');}
+  function man(n){return '약 '+Math.round(n/dv()/10000).toLocaleString('ko-KR')+'만 원';}
+  function perLabel(){return state.per===4?'4인 합계':'1인당';}
+  function stayOf(p){return p.stays[state.sel[p.id]]||p.stays[0];}
+  function localOf(p){return p.local+(stayOf(p).localAdj||0);}
+  function totalOf(p){return p.flight.price+stayOf(p).total+localOf(p);}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+  function planHTML(p){
+    var f=p.flight, st=stayOf(p), loc=localOf(p);
+    var legs=f.legs.map(function(l){return '<div class="leg"><span class="k">'+l.k+'</span><div><div class="t num">'+esc(l.t)+'</div><div class="d">'+esc(l.d)+'</div></div></div>';}).join('');
+    var links=f.links.map(function(l){return '<a class="btn'+(l[2]?' main':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>';}).join('');
+    var stays=p.stays.map(function(s,i){
+      return '<button type="button" class="stay" id="stay-'+p.id+'-'+i+'" data-plan="'+p.id+'" data-i="'+i+'" aria-pressed="'+(state.sel[p.id]===i)+'">'
+        +'<div class="row1"><span><span class="tier">'+s.tier+'</span><span class="nm">'+esc(s.name)+'</span></span><span class="pr num">'+won(s.total)+'</span></div>'
+        +'<div class="ds">'+esc(s.desc)+'</div>'
+        +'<div class="mt num">4박 '+perLabel()+' · 1박 '+won(s.night)+'부터 · 후기 '+s.rate+'점 ('+s.rev+'개) · '+esc(s.room)+'</div></button>'
+        +'<div class="stay-link"><a href="'+s.url+H+'" target="_blank" rel="noopener">호텔스닷컴에서 '+esc(s.name)+' 2/16~20 요금 보기</a></div>';
+    }).join('');
+    var days=p.days.map(function(d){
+      return '<div class="day"><div class="dt">'+d.d+'<small>'+d.w+'요일</small></div><div><h4>'+esc(d.h)+'</h4><ul>'
+        +d.it.map(function(x){return '<li><span class="tm">'+x[0]+'</span><span>'+esc(x[1])+'</span></li>';}).join('')+'</ul></div></div>';
+    }).join('');
+    var eats=p.eats.map(function(e){return '<div class="eat"><a href="'+MAP(e[2])+'" target="_blank" rel="noopener">'+esc(e[0])+'</a><p>'+esc(e[1])+'</p></div>';}).join('');
+    var adj=st.localAdj||0;
+    var localRows=p.localRows.map(function(r,i){var v=r[1]+(i===0?adj:0);return '<tr><td>'+r[0]+'<span class="tagc e">예상</span></td><td class="num">'+won(v)+'</td></tr>';}).join('');
+    var cost='<table class="cost"><tbody>'
+      +'<tr><td>항공 · '+esc(f.short)+'<span class="tagc v">조회가</span></td><td class="num">'+won(f.price)+'</td></tr>'
+      +'<tr><td>숙소 4박 · '+esc(st.name)+'<span class="tagc v">조회가</span></td><td class="num">'+won(st.total)+'</td></tr>'
+      +localRows
+      +'<tr class="sum"><td>'+perLabel()+' 예상 총액</td><td class="num">'+man(f.price+st.total+loc)+'</td></tr></tbody></table>';
+    var shots=(p.shots||[]).map(function(k){var s=SHOTS[k];
+      return '<figure class="shot"><img src="img/'+k+'.jpg" alt="'+esc(s.cap)+'" width="'+s.w+'" height="'+s.h+'" loading="lazy">'
+        +'<figcaption><b>'+esc(s.cap)+'</b>'+esc(s.note)+'<a href="'+s.src+'" target="_blank" rel="noopener">사진 '+esc(s.by)+' · '+s.lic+'</a></figcaption></figure>';
+    }).join('');
+    var strip=shots?'<div class="shots-wrap"><div class="shots" id="shots-'+p.id+'" tabindex="0" role="group" aria-label="'+p.name+' 사진. 좌우 화살표 키로 넘겨요">'+shots+'</div>'
+        +'<div class="shots-nav"><button type="button" data-shots="shots-'+p.id+'" data-dir="-1" aria-label="이전 사진">‹</button><button type="button" data-shots="shots-'+p.id+'" data-dir="1" aria-label="다음 사진">›</button></div>'
+        +'<p class="shots-note">여행지 모습을 보여 주는 예시 사진이에요. 실제 객실과 최근 모습은 아래 숙소 링크에서 확인해 주세요.</p></div>':'';
+    return '<section class="plan" id="plan-'+p.id+'" style="--pc:var(--'+p.color+')">'
+      +'<div class="plan-head"><span class="plan-no">제안</span><div><h2>'+p.name+'<span class="country">'+p.country+'</span></h2><p class="plan-tag">'+esc(p.tagline)+'</p></div>'
+      +'<ul class="badges">'+p.badges.map(function(b){return '<li>'+b+'</li>';}).join('')+'</ul></div>'
+      +strip
+      +'<div class="grid2"><div class="col">'
+        +'<article class="box" id="sec-air"><h3>항공 <small>비즈니스 4석, 직항</small></h3><div class="air-name">'+esc(f.airline)+'</div><div class="air-seat">'+esc(f.seat)+'</div>'
+          +'<div class="legs">'+legs+'</div><div class="price"><b class="num">'+won(f.price)+'</b><span>'+perLabel()+' 왕복 · 세금 포함 · 12/24 조회</span></div>'
+          +'<ul class="notes">'+f.notes.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul><div class="links">'+links+'</div></article>'
+        +'<article class="box"><h3>숙소 <small>눌러서 고르면 총액이 바뀌어요</small></h3><div class="stays">'+stays+'</div>'
+          +'<p class="hint">금액은 호텔스닷컴 2/16~20, 성인 4명·객실 1개 최저가(세금 포함)예요.</p></article>'
+      +'</div><div class="col">'
+        +'<article class="box" id="sec-days"><h3>날짜별 일정</h3><div class="days">'+days+'</div></article>'
+      +'</div></div>'
+      +'<div class="grid2">'
+        +'<article class="box" id="sec-eats"><h3>맛집 <small>이름을 누르면 구글 지도</small></h3><div class="eats">'+eats+'</div></article>'
+        +'<div class="col"><article class="box" id="sec-cost"><h3>비용 <small>'+perLabel()+'</small></h3>'+cost+'</article>'
+        +'<article class="box"><h3>미리 알아둘 점</h3><ul class="warns">'+p.warns.map(function(w){return '<li>'+esc(w)+'</li>';}).join('')+'</ul></article></div>'
+      +'</div></section>';
+  }
+  function renderPlans(){document.getElementById('plans').innerHTML=PLANS.map(planHTML).join('');}
+
+  function renderAll(focusId){
+    renderPlans();
+    var kf=document.getElementById('kfTotal'); if(kf)kf.textContent='4인 '+man(totalOf(PLANS[0]));
+    if(focusId){var el=document.getElementById(focusId);if(el)el.focus({preventScroll:true});}
+  }
+
+  function slide(box,dir){
+    var f=box.querySelector('.shot'); if(!f)return;
+    box.scrollBy({left:dir*(f.offsetWidth+12),behavior:'smooth'});
+  }
+  var plansEl=document.getElementById('plans');
+  plansEl.addEventListener('click',function(e){
+    var n=e.target.closest('.shots-nav button');
+    if(n){var box=document.getElementById(n.dataset.shots); if(box)slide(box,Number(n.dataset.dir)); return;}
+    var b=e.target.closest('.stay'); if(!b)return;
+    var keep={}; PLANS.forEach(function(p){var s=document.getElementById('shots-'+p.id); if(s)keep[p.id]=s.scrollLeft;});
+    state.sel[b.dataset.plan]=Number(b.dataset.i);save();renderAll(b.id);
+    PLANS.forEach(function(p){var s=document.getElementById('shots-'+p.id); if(s&&keep[p.id])s.scrollLeft=keep[p.id];});
+  });
+  plansEl.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    var box=e.target.closest&&e.target.closest('.shots'); if(!box||e.target!==box)return;
+    e.preventDefault(); slide(box,e.key==='ArrowRight'?1:-1);
+  });
+  // 사진 파일이 없으면 그 칸만 조용히 뺍니다
+  plansEl.addEventListener('error',function(e){
+    var im=e.target; if(!im||im.tagName!=='IMG')return;
+    var f=im.closest('.shot'), w=im.closest('.shots-wrap'); if(f)f.remove();
+    if(w&&!w.querySelector('.shot'))w.hidden=true;
+  },true);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a)return;
+    var el=document.getElementById(a.getAttribute('href').slice(1)); if(!el)return;
+    e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  renderAll();
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="map3d.js"></script>
+</body>
+</html>
